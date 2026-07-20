@@ -1,0 +1,39 @@
+# YouTube Summarizer & QA — pinned to a known-working set (verified 2026-07-21).
+# The unpinned original resolved to mutually incompatible versions; these pins
+# are what actually run end-to-end. See notes below before bumping any of them.
+
+# --- Web UI ---
+# gradio 3.x is incompatible with modern Starlette; 4.44.1 is the working baseline.
+gradio==4.44.1
+gradio-client==1.3.0
+
+# fastapi/starlette must stay in this range: new enough for pydantic 2.x
+# (required by langchain), old enough for gradio 4.44.1.
+fastapi==0.112.2
+starlette==0.38.2
+jinja2==3.1.4
+
+# --- Transcript ---
+# 1.x uses the instance `.fetch()` API (see src/youtube_extractor.py).
+youtube-transcript-api==1.2.1
+
+# --- LangChain + Gemini ---
+langchain==0.2.6
+langchain-core==0.2.43
+langchain-community==0.2.6
+langchain-text-splitters==0.2.4
+langchain-google-genai==1.0.10
+google-generativeai==0.7.2
+
+# --- Vector store (Milvus Lite, local file) ---
+# langchain-milvus is required for local-file URIs (langchain_community.Milvus is not).
+# pymilvus/milvus-lite are a matched pair: newer pymilvus sends a `function_score`
+# field the milvus-lite engine rejects at search time. Do not bump one without the other.
+langchain-milvus==0.1.10
+pymilvus==2.5.5
+milvus-lite==2.5.1
+# pymilvus imports pkg_resources, removed from Python 3.12+ stdlib; provided by setuptools.
+setuptools<81
+
+# --- Misc ---
+python-dotenv==1.2.2

@@ -1,0 +1,26 @@
+# Secrets — never commit real API keys
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Milvus Lite local database (regenerated at runtime)
+milvus_demo.db
+*.db.lock
+LOCK
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
