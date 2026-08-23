@@ -1,23 +1,23 @@
 # 📺 YouTube Summarizer & QA
 
 Extract a YouTube video's transcript, generate a concise summary, and ask
-questions about its content — powered by Google Gemini and a local
+questions about its content, powered by Google Gemini and a local
 [Milvus Lite](https://milvus.io/docs/milvus_lite.md) vector store, wrapped in a
 [Gradio](https://www.gradio.app/) UI.
 
 ## How it works
 
-1. **Transcript** — fetches the English transcript with `youtube-transcript-api`.
-2. **Chunk & embed** — splits the text and embeds it with Gemini
+1. **Transcript**: fetches the English transcript with `youtube-transcript-api`.
+2. **Chunk & embed**: splits the text and embeds it with Gemini
    (`gemini-embedding-001`) via LangChain.
-3. **Store** — writes the vectors to a local Milvus Lite file (`milvus_demo.db`).
-4. **Summarize / ask** — retrieves the most relevant chunks and passes them to
+3. **Store**: writes the vectors to a local Milvus Lite file (`milvus_demo.db`).
+4. **Summarize / ask**: retrieves the most relevant chunks and passes them to
    `gemini-2.5-flash` for a summary or a RAG-based answer.
 
 ## Requirements
 
 - **Python 3.12**
-- A **Google Gemini API key** — get one at
+- A **Google Gemini API key**, get one at
   [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)
 
 ## Setup
